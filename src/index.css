@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TOHFAAZZ Design System - Premium Gift Hampers */
+
+
+@layer base {
+  :root {
+    /* TOHFAAZZ Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 140 100% 8%;
+    
+    /* Brand Primary - Royal Green #135029 */
+    --primary: 140 100% 8%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 140 100% 12%;
+    --primary-light: 140 50% 95%;
+    
+    /* Brand Secondary - Pure White */
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 140 100% 8%;
+    
+    /* Premium Variants */
+    --royal: 140 100% 8%;
+    --royal-foreground: 0 0% 100%;
+    --luxury: 0 0% 98%;
+    --luxury-foreground: 140 100% 8%;
+    
+    /* Card & Components */
+    --card: 0 0% 100%;
+    --card-foreground: 140 100% 8%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 100% 8%;
+    
+    /* Interactive States */
+    --muted: 140 30% 96%;
+    --muted-foreground: 140 30% 40%;
+    
+    --accent: 140 20% 95%;
+    --accent-foreground: 140 100% 8%;
+    
+    /* Border & Input */
+    --border: 140 20% 88%;
+    --input: 140 20% 90%;
+    --ring: 140 100% 8%;
+
+    /* Premium Gradients */
+    --gradient-royal: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-hover)));
+    --gradient-luxury: linear-gradient(180deg, hsl(var(--luxury)), hsl(var(--background)));
+    
+    /* Shadows */
+    --shadow-royal: 0 10px 40px -10px hsl(var(--primary) / 0.3);
+    --shadow-luxury: 0 4px 20px -4px hsl(var(--primary) / 0.1);
+    --shadow-hover: 0 20px 60px -10px hsl(var(--primary) / 0.4);
+    
+    /* Typography */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Animations */
+    --transition-royal: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Glassmorphism */
+    --glass-green: 140 60% 15% / 0.1;
+    --glass-green-dark: 140 80% 10% / 0.3;
+    --glass-blur: blur(12px);
+    
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* TOHFAAZZ Component Styles */
+  .royal-gradient {
+    background: var(--gradient-royal);
+  }
+  
+  .luxury-shadow {
+    box-shadow: var(--shadow-luxury);
+  }
+  
+  .royal-shadow {
+    box-shadow: var(--shadow-royal);
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-500 hover:scale-105;
+    transition: var(--transition-royal);
+  }
+  
+  .hover-lift:hover {
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .royal-text {
+    @apply text-primary font-display font-semibold;
+  }
+  
+  .luxury-card {
+    @apply bg-card border border-border rounded-xl luxury-shadow;
+  }
+  
+  .glass-green {
+    background: hsl(var(--glass-green));
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+  
+  .glass-green-dark {
+    background: hsl(var(--glass-green-dark));
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+  
+  .slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
